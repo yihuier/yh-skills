@@ -1,0 +1,13 @@
+{
+  "name": "piclist-upload-skill",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency Node.js CLI for uploading arbitrary files (images, videos, documents) via PicList HTTP Server and rewriting local Markdown asset paths.",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}
