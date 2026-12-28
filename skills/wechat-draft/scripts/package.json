@@ -1,0 +1,18 @@
+{
+  "name": "wechat-draft-skill",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Standalone Markdown-to-WeChat renderer and Official Account draft publisher for Agent Skills.",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "markdown-it": "^14.2.0",
+    "sanitize-html": "^2.17.4",
+    "shiki": "^4.1.0"
+  }
+}

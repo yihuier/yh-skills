@@ -1,0 +1,43 @@
+services:
+  wechat-draft-relay:
+    image: python:3.12-slim
+    container_name: wechat-draft-relay
+    restart: unless-stopped
+    user: "65532:65532"
+    command: ["python", "-u", "/app/relay.py"]
+    ports:
+      - "127.0.0.1:8787:8787"
+    env_file:
+      - ./.env
+    environment:
+      WECHAT_APPID: ${WECHAT_APPID:?WECHAT_APPID is required}
+      WECHAT_APPSECRET: ${WECHAT_APPSECRET:?WECHAT_APPSECRET is required}
+      RELAY_TOKEN: ${RELAY_TOKEN:?RELAY_TOKEN is required}
+      RELAY_HOST: 0.0.0.0
+      RELAY_PORT: "8787"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+      TZ: ${TZ:-Asia/Shanghai}
+    volumes:
+      - ./relay.py:/app/relay.py:ro
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import json, urllib.request; r = json.load(urllib.request.urlopen('http://127.0.0.1:8787/health', timeout=5)); assert r.get('ok') and r.get('configured')",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 15s
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    stop_grace_period: 15s
