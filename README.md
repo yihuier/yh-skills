@@ -2,7 +2,13 @@
 
 Personal collection of reusable AI agent skills (compatible with Claude Code, Codex, Cursor, Antigravity, and any Agent Skills host).
 
-## Quick Install
+## 一句话让你的 Agent 自动安装（推荐）
+
+不想自己敲命令？直接复制下面这句话发给你的 AI Agent（支持 macOS / Linux / Windows）：
+
+> 帮我安装微信公众号排版与草稿推送 Skill：`npx skills add yihuier/yh-skills --skill wechat-draft`（如果不能用 `npx`，直接从 https://github.com/yihuier/yh-skills 拉取 `skills/wechat-draft` 到当前工具的 skills 目录）。装完后按里面的 `SKILL.md` 帮我装好依赖、检查环境，并用大白话给我介绍有哪几种使用模式，引导我完成配置。
+
+## 手动命令行安装
 
 Install a specific skill via `skills` CLI (works on macOS, Linux, and Windows):
 
